@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07031a">
+  <meta name="description" content="Un pequeño universo en 3D creado solo para ti.">
+  <title>Nuestro pequeño universo ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="nebula" aria-hidden="true">
+    <span class="nebula__blob nebula__blob--1"></span>
+    <span class="nebula__blob nebula__blob--2"></span>
+    <span class="nebula__blob nebula__blob--3"></span>
+    <span class="nebula__blob nebula__blob--4"></span>
+  </div>
+
+  <div class="photo-layer photo-layer--back" id="photoBack" aria-hidden="true"></div>
+
+  <canvas id="universe" aria-label="Universo en 3D con una galaxia y un corazón de partículas. Arrastra para girarlo."></canvas>
+
+  <div class="photo-layer photo-layer--front" id="photoFront"></div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div class="ui">
+    <header class="hero">
+      <h1 class="hero__title">
+        <span class="hero__text">Nuestro pequeño universo</span>
+        <span class="hero__heart" aria-hidden="true">❤️</span>
+      </h1>
+      <p class="hero__subtitle">Entre tantas galaxias, mi lugar favorito siempre será a tu lado.</p>
+      <p class="hero__hint">✨ Arrastra para girar 360° · Rueda o pellizca para acercarte · Toca una foto o el corazón</p>
+    </header>
+
+    <div class="ui__bottom">
+      <button class="btn-glow" id="finalBtn" type="button">Un último mensajito ❤️</button>
+      <button class="btn-music" id="musicBtn" type="button">🎵 Música</button>
+    </div>
+  </div>
+
+  <div class="intro" id="intro">
+    <div class="intro__content">
+      <span class="intro__heart" aria-hidden="true">❤</span>
+      <p class="intro__small">Una galaxia creada solo para ti</p>
+      <h2 class="intro__title">Bienvenida, mi amor</h2>
+      <button class="btn-glow" id="enterBtn" type="button">Entrar a nuestro universo ✨</button>
+      <p class="intro__error" id="introError" hidden></p>
+    </div>
+  </div>
+
+  <div class="letter-modal" id="letterModal" aria-hidden="true">
+    <div class="letter-modal__backdrop" data-close></div>
+    <div class="letter-hearts" id="letterHearts" aria-hidden="true"></div>
+
+    <article class="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <button class="letter__close" type="button" data-close aria-label="Cerrar carta">×</button>
+      <span class="letter__corner letter__corner--tl" aria-hidden="true">♥</span>
+      <span class="letter__corner letter__corner--tr" aria-hidden="true">♥</span>
+      <span class="letter__corner letter__corner--bl" aria-hidden="true">♥</span>
+      <span class="letter__corner letter__corner--br" aria-hidden="true">♥</span>
+
+      <img class="letter__photo" id="letterPhoto" alt="" hidden>
+      <div class="letter__seal" aria-hidden="true">❤</div>
+      <p class="letter__ornament" aria-hidden="true">♡ ✦ ♡</p>
+      <h2 class="letter__title" id="letterTitle"></h2>
+      <div class="letter__body" id="letterBody"></div>
+      <p class="letter__sign" id="letterSign"></p>
+      <button class="btn-more btn-more--close" type="button" data-close>♡ VOLVER AL UNIVERSO ♡</button>
+    </article>
+  </div>
+
+  <audio id="bgMusic" loop preload="none">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

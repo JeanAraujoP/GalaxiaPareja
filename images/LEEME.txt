@@ -1,0 +1,8 @@
+Pon aquí tus fotos con estos nombres:
+
+  foto1.jpg a foto10.jpg (ya están puestas)
+
+- Todas las fotos giran alrededor del corazón; la canción es musica.mp3, junto a index.html.
+- Si una foto falta, la página muestra un corazón con el nombre del archivo que espera.
+- Si tus fotos son .png o .jpeg, cambia la ruta "src" en el arreglo PHOTOS de script.js.
+- Para añadir más fotos, copia un bloque { src, caption, letter } en PHOTOS y escribe su carta.
